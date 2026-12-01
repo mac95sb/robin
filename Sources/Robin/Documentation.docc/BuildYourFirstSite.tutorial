@@ -1,0 +1,108 @@
+@Tutorial(time: 20) {
+    @Intro(title: "Build a full-stack Fieldnotes site") {
+        Build a tiny notes site with Robin: a static home page, a Markdown content page, and a full-stack notes page backed by a typed JSON API. This is a minimal version of the Fieldnotes template.
+
+        @Image(source: robin-tutorial-hero, alt: "A small Robin website, built from Swift package files and shown in a browser.")
+    }
+
+    @Section(title: "Create the app") {
+        @ContentAndMedia {
+            Start from an executable Swift package. Put Swift sources under `Sources/Example`, page types in `Sources/Example/Pages/`, and content helpers in `Sources/Example/Content/`. Keep Markdown files in the top-level `Content/` directory and copy that directory as a target resource. For local Robin development, use the sibling checkout as a path dependency; in a template, use a released Robin version.
+        }
+
+        @Steps {
+            @Step {
+                Add Robin and an executable target in `Package.swift`. Configure the target with `path: "."`, `sources: ["Sources"]`, and `resources: [.copy("Content")]`.
+
+                @Code(name: "Package.swift", file: "Package.swift")
+            }
+            @Step {
+                Create `Sources/Example/Example.swift`. Define the site metadata and register its pages there.
+
+                @Code(name: "Fieldnotes.swift", file: "Fieldnotes.swift")
+            }
+        }
+    }
+
+    @Section(title: "Add a static home page") {
+        @ContentAndMedia {
+            A `Page` maps a Swift component tree to a route. Start with a page that needs no data or server-side state.
+        }
+        @Steps {
+            @Step {
+                Create `Sources/Example/Pages/HomePage.swift`. Define the home route there.
+
+                @Code(name: "HomePage.swift", file: "HomePage.swift")
+            }
+        }
+    }
+
+    @Section(title: "Publish Markdown content") {
+        @ContentAndMedia {
+            Keep editorial content in Markdown files. A typed collection parses front matter, provides the published documents, and can validate content before the site starts.
+        }
+        @Steps {
+            @Step {
+                Add `Content/Guides/first-note.md` with front matter and article text. Configure `Package.swift` to copy the top-level `Content` directory as a target resource.
+
+                ```markdown
+                ---
+                title: A first note
+                summary: A short introduction to the site.
+                slug: first-note
+                ---
+
+                Write the article in Markdown.
+                ```
+            }
+            @Step {
+                Create `Sources/Example/Content/Guides.swift` to define the collection.
+
+                @Code(name: "Guides.swift", file: "Guides.swift")
+            }
+            @Step {
+                Create `Sources/Example/Pages/GuidesPage.swift` to render links to the collection's documents.
+
+                @Code(name: "GuidesPage.swift", file: "GuidesPage.swift")
+            }
+        }
+    }
+
+    @Section(title: "Add a typed JSON API") {
+        @ContentAndMedia {
+            Add a JSON endpoint for the notes feature. Robin decodes the request into a typed value and returns the handler result as JSON.
+        }
+        @Steps {
+            @Step {
+                Create `Sources/Example/API/NotesAPI.swift` with a request model and route.
+
+                @Code(name: "NotesAPI.swift", file: "NotesAPI.swift")
+            }
+            @Step {
+                Register the route in `apiRoutes` in `Sources/Example/Example.swift`.
+
+                ```swift
+                var apiRoutes: [APIRoute] { [NotesAPI.create] }
+                ```
+            }
+        }
+    }
+
+    @Section(title: "Build a full-stack notes page") {
+        @ContentAndMedia {
+            Create a page with a native form that submits a note to your API. For persistence and account-owned notes, extend the API with Robin's account data features.
+        }
+        @Steps {
+            @Step {
+                Create `Sources/Example/Pages/NotesPage.swift` to present the notes feature alongside your static and content pages.
+
+                @Code(name: "NotesPage.swift", file: "NotesPage.swift")
+
+                @Code(name: "NotesPage.swift", file: "NotesPage.swift")
+            }
+            @Step {
+                Run `swift run` in the package directory and open the printed address (by default `http://127.0.0.1:8080`). Set `PORT` to choose another port.
+            }
+        }
+    }
+}

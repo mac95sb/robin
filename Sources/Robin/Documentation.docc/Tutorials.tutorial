@@ -1,0 +1,15 @@
+@Tutorials(name: "Robin") {
+    @Intro(title: "Build a Robin website") {
+        Create a Swift package that renders a website with Robin. Start with a page, register it, and run the local server with SwiftPM.
+
+        @Image(source: robin-tutorial-hero, alt: "A small Robin website, built from Swift package files and shown in a browser.")
+    }
+
+    @Chapter(name: "Your first site") {
+        @Image(source: robin-tutorial-hero, alt: "A small Robin website, built from Swift package files and shown in a browser.")
+
+        Create a package, define a page, and run it with SwiftPM.
+
+        @TutorialReference(tutorial: "doc:BuildYourFirstSite")
+    }
+}
