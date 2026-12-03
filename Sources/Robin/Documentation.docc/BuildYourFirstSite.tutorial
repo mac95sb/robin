@@ -43,17 +43,7 @@
         }
         @Steps {
             @Step {
-                Add `Content/Guides/first-note.md` with front matter and article text. Configure `Package.swift` to copy the top-level `Content` directory as a target resource.
-
-                ```markdown
-                ---
-                title: A first note
-                summary: A short introduction to the site.
-                slug: first-note
-                ---
-
-                Write the article in Markdown.
-                ```
+                Add `Content/Guides/first-note.md` with front matter (`title: A first note`, `summary: A short introduction to the site.`, and `slug: first-note`) followed by the article text. Configure `Package.swift` to copy the top-level `Content` directory as a target resource.
             }
             @Step {
                 Create `Sources/Example/Content/Guides.swift` to define the collection.
@@ -79,11 +69,7 @@
                 @Code(name: "NotesAPI.swift", file: "NotesAPI.swift")
             }
             @Step {
-                Register the route in `apiRoutes` in `Sources/Example/Example.swift`.
-
-                ```swift
-                var apiRoutes: [APIRoute] { [NotesAPI.create] }
-                ```
+                Register the route in `apiRoutes` in `Sources/Example/Example.swift` with `var apiRoutes: [APIRoute] { [NotesAPI.create] }`.
             }
         }
     }
